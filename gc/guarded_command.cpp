@@ -8,6 +8,18 @@ GuardedCommand::GuardedCommand() {
 	guard = arithmetic::Expression::vdd();
 }
 
+GuardedCommand::GuardedCommand(arithmetic::Expression guard, arithmetic::Choice action, arithmetic::Expression assume) {
+	this->guard = guard;
+	this->action = action;
+	this->assume = assume;
+}
+
+GuardedCommand::GuardedCommand(arithmetic::Choice action, arithmetic::Expression assume) {
+	this->guard = arithmetic::Expression::vdd();
+	this->action = action;
+	this->assume = assume;
+}
+
 GuardedCommand::~GuardedCommand() {
 }
 

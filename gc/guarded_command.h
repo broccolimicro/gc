@@ -8,6 +8,8 @@ namespace gc {
 
 struct GuardedCommand {
 	GuardedCommand();
+	GuardedCommand(arithmetic::Expression guard, arithmetic::Choice action, arithmetic::Expression assume=arithmetic::Expression::vdd());
+	GuardedCommand(arithmetic::Choice action, arithmetic::Expression assume=arithmetic::Expression::vdd());
 	~GuardedCommand();
 
 	arithmetic::Expression assume;
