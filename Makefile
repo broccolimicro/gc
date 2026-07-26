@@ -1,6 +1,6 @@
 NAME          = gc
-DEPEND        = interpret_arithmetic arithmetic parse_cog parse_expression parse_ucs parse common 
-TEST_DEPEND   = interpret_arithmetic arithmetic parse_cog parse_expression parse_ucs parse common
+DEPEND        = arithmetic common 
+TEST_DEPEND   = arithmetic common
 
 COVERAGE ?= 0
 

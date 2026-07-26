@@ -1,5 +1,4 @@
 #include "guarded_command.h"
-#include "expression.h"
 
 namespace gc {
 

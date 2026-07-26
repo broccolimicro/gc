@@ -1,6 +1,5 @@
 #include "simulator.h"
 #include <common/message.h>
-#include "expression.h"
 
 namespace gc {
 
@@ -17,7 +16,7 @@ FiringRule::~FiringRule() {
 }
 
 std::string FiringRule::to_string(const GuardedCommands &gc) const {
-	return index.to_string() + ":" + emitComposition(localAction, gc);
+	return index.to_string() + ":" + arithmetic::Choice(localAction).to_string(false, gc);
 }
 
 bool operator==(const FiringRule &f0, const FiringRule &f1) {
@@ -55,12 +54,12 @@ EnabledRule::~EnabledRule() {
 
 string EnabledRule::to_string(const GuardedCommands &base) {
 	string result;
-	result = emitComposition(guardAction, base);
+	result = arithmetic::Parallel(guardAction).to_string(false, base);
 	if (stable)
 		result += "->";
 	else
 		result += "~>";
-	result += emitComposition(base.rules[index].action, base);
+	result += base.rules[index].action.to_string(false, base);
 	return result;
 }
 
@@ -244,9 +243,9 @@ int Simulator::enabled() {
 
 	/*for (int i = 0; i < (int)loaded.size(); i++)
 	{
-		cout << "\t\tLoaded " << i << ":" << loaded[i].index << " " << (loaded[i].stable ? "stable" : "unstable") << " " << (loaded[i].vacuous ? "vacuous" : "nonvacuous") << " " << emitExpression(loaded[i].guardAction, *base) << " -> " << emitComposition(base->rules[loaded[i].index].localAction, *base) << endl;
+		cout << "\t\tLoaded " << i << ":" << loaded[i].index << " " << (loaded[i].stable ? "stable" : "unstable") << " " << (loaded[i].vacuous ? "vacuous" : "nonvacuous") << " " << loaded[i].guardAction.to_string(false, *base) << " -> " << base->rules[loaded[i].index].localAction.to_string(false, *base) << endl;
 		for (int j = 0; j < (int)loaded[i].history.size(); j++)
-			cout << "\t\t\t" << emitExpression(base->rules[loaded[i].history[j].index].guard, *base) << " -> " << emitComposition(loaded[i].history[j].localAction[loaded[i].history[j].index.term], *base) << endl;
+			cout << "\t\t\t" << base->rules[loaded[i].history[j].index].guard.to_string(false, *base) << " -> " << loaded[i].history[j].localAction[loaded[i].history[j].index.term].to_string(false, *base) << endl;
 	}*/
 
 	return ready.size();
